@@ -1,0 +1,28 @@
+version: v1beta1
+kind: Spicepod
+name: expert-specs
+
+datasets:
+  - from: file://../SecuritySpec/
+    name: security_spec
+    description: Security expert recommendations and best practices
+    params:
+      file_format: md
+
+  - from: file://../CloudSpec/
+    name: cloud_spec
+    description: Cloud expert recommendations and best practices
+    params:
+      file_format: md
+
+  - from: file://../QualitySpec/
+    name: quality_spec
+    description: Quality expert recommendations and best practices
+    params:
+      file_format: md
+
+  - from: file://../UXDesignSpec/
+    name: ux_design_spec
+    description: UX Design expert recommendations and best practices
+    params:
+      file_format: md
