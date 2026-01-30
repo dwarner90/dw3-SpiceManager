@@ -2,27 +2,65 @@ version: v1beta1
 kind: Spicepod
 name: expert-specs
 
+runtime:
+  params:
+    github_max_concurrent_connections: 5
+
 datasets:
-  - from: file://../SecuritySpec/
+  - from: github:github.com/dwarner90/SecuritySpec/files/main
     name: security_spec
     description: Security expert recommendations and best practices
     params:
-      file_format: md
+      github_token: ${secrets:GITHUB_TOKEN}
+      include: '**/*.md'
+    embeddings:
+      - from: openai
+        name: embeddings
+    acceleration:
+      enabled: true
+      engine: cayenne
 
-  - from: file://../CloudSpec/
+  - from: github:github.com/dwarner90/CloudSpec/files/main
     name: cloud_spec
     description: Cloud expert recommendations and best practices
     params:
-      file_format: md
+      github_token: ${secrets:GITHUB_TOKEN}
+      include: '**/*.md'
+    embeddings:
+      - from: openai
+        name: embeddings
+    acceleration:
+      enabled: true
+      engine: cayenne
 
-  - from: file://../QualitySpec/
+  - from: github:github.com/dwarner90/QualitySpec/files/main
     name: quality_spec
     description: Quality expert recommendations and best practices
     params:
-      file_format: md
+      github_token: ${secrets:GITHUB_TOKEN}
+      include: '**/*.md'
+    embeddings:
+      - from: openai
+        name: embeddings
+    acceleration:
+      enabled: true
+      engine: cayenne
 
-  - from: file://../UXDesignSpec/
+  - from: github:github.com/dwarner90/UXDesignSpec/files/main
     name: ux_design_spec
     description: UX Design expert recommendations and best practices
     params:
-      file_format: md
+      github_token: ${secrets:GITHUB_TOKEN}
+      include: '**/*.md'
+    embeddings:
+      - from: openai
+        name: embeddings
+    acceleration:
+      enabled: true
+      engine: cayenne
+
+models:
+  - from: openai
+    name: embeddings
+    params:
+      openai_model: text-embedding-3-small
