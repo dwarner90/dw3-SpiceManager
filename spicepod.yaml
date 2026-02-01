@@ -6,6 +6,13 @@ runtime:
   params:
     github_max_concurrent_connections: 5
 
+embeddings:
+  - name: openai_embeddings
+    from: openai
+    params:
+      openai_api_key: ${secrets:SPICE_OPENAI_API_KEY}
+      model: text-embedding-3-small
+
 datasets:
   - from: github:github.com/dwarner90/SecuritySpec/files/main
     name: security_spec
@@ -14,11 +21,17 @@ datasets:
       github_token: ${secrets:GITHUB_TOKEN}
       include: '**/*.md'
     embeddings:
-      - from: openai
-        name: embeddings
+      - column: content
+        use: openai_embeddings
+    columns:
+      - name: content
+        full_text_search:
+          enabled: true
+          row_id: path
     acceleration:
       enabled: true
-      engine: cayenne
+      primary_key: path
+      
 
   - from: github:github.com/dwarner90/CloudSpec/files/main
     name: cloud_spec
@@ -27,11 +40,16 @@ datasets:
       github_token: ${secrets:GITHUB_TOKEN}
       include: '**/*.md'
     embeddings:
-      - from: openai
-        name: embeddings
+      - column: content
+        use: openai_embeddings
+    columns:
+      - name: content
+        full_text_search:
+          enabled: true
+          row_id: path
     acceleration:
       enabled: true
-      engine: cayenne
+      primary_key: path
 
   - from: github:github.com/dwarner90/QualitySpec/files/main
     name: quality_spec
@@ -40,11 +58,16 @@ datasets:
       github_token: ${secrets:GITHUB_TOKEN}
       include: '**/*.md'
     embeddings:
-      - from: openai
-        name: embeddings
+      - column: content
+        use: openai_embeddings
+    columns:
+      - name: content
+        full_text_search:
+          enabled: true
+          row_id: path
     acceleration:
       enabled: true
-      engine: cayenne
+      primary_key: path
 
   - from: github:github.com/dwarner90/UXDesignSpec/files/main
     name: ux_design_spec
@@ -53,14 +76,13 @@ datasets:
       github_token: ${secrets:GITHUB_TOKEN}
       include: '**/*.md'
     embeddings:
-      - from: openai
-        name: embeddings
+      - column: content
+        use: openai_embeddings
+    columns:
+      - name: content
+        full_text_search:
+          enabled: true
+          row_id: path
     acceleration:
       enabled: true
-      engine: cayenne
-
-models:
-  - from: openai
-    name: embeddings
-    params:
-      openai_model: text-embedding-3-small
+      primary_key: path
