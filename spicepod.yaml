@@ -14,7 +14,7 @@ embeddings:
       model: text-embedding-3-small
 
 datasets:
-  - from: github:github.com/dwarner90/SecuritySpec/files/main
+  - from: github:github.com/dwarner90/dw3-SecuritySpec/files/main
     name: security_spec
     description: Security expert recommendations and best practices
     params:
@@ -33,7 +33,7 @@ datasets:
       primary_key: path
       
 
-  - from: github:github.com/dwarner90/CloudSpec/files/main
+  - from: github:github.com/dwarner90/dw3-CloudSpec/files/main
     name: cloud_spec
     description: Cloud expert recommendations and best practices
     params:
@@ -51,7 +51,7 @@ datasets:
       enabled: true
       primary_key: path
 
-  - from: github:github.com/dwarner90/QualitySpec/files/main
+  - from: github:github.com/dwarner90/dw3-QualitySpec/files/main
     name: quality_spec
     description: Quality expert recommendations and best practices
     params:
@@ -69,7 +69,7 @@ datasets:
       enabled: true
       primary_key: path
 
-  - from: github:github.com/dwarner90/UXDesignSpec/files/main
+  - from: github:github.com/dwarner90/dw3-UXDesignSpec/files/main
     name: ux_design_spec
     description: UX Design expert recommendations and best practices
     params:
